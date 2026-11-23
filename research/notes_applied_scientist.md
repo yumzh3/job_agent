@@ -1,13 +1,18 @@
 # Interview prep: applied scientist
 
-23 notes · 3 new in the last 7 days · updated 2026-11-16
+27 notes · 4 new in the last 7 days · updated 2026-11-23
 
-**Contents:** Technical / ML (2) · Statistics (2) · Coding (5) · Case studies (1) · Behavioral (1) · Company-specific (10) · Resources (2)
+**Contents:** Technical / ML (3) · Statistics (3) · Coding (5) · Case studies (1) · Behavioral (2) · Company-specific (10) · Resources (3)
 
 ## Technical / ML
 
+### IGotAnOffer Amazon AS question bank: ML, stats, coding (analysis of 200+ Glassdoor reports, Jun 2026)
+Amazon · saved 2026-11-23 · [source](https://igotanoffer.com/en/advice/amazon-applied-scientist-interview) · **new**
+
+Resource built from 200+ Glassdoor Amazon AS reports. Process: resume screen, 1-2 technical phone screens (60 min), then 5-6 loop rounds (45-60 min); LP questions appear even in technical rounds. ML questions: closed-form linear regression vs gradient descent; logistic regression loss and proof of global minimum (convexity); L1 vs L2; bagging vs boosting vs RF; bias-variance; class imbalance, collinearity, feature selection; CV types; curse of dimensionality; XGBoost vs RF compute; BiLSTM/GRU/vanishing gradients; CNN, attention, U-Net; design a book recommender; model a marketing-email targeting problem; warehouse inventory modelling. Stats: design/evaluate an A/B test, why randomize, p-value interpretation in A/B tests, MLE vs Bayesian inference, Bayes theorem, normalization. Coding: connected components, grid maze path, balanced parentheses, House Robber, sorted array single element, Two-Sum multiplication variant. Strong answers: derive things on paper (MLE, gradient of logistic loss), state assumptions, tie to a project from your PhD. Note: page text fetched was truncated before the question lists; list content was seen in the search excerpt of the same URL.
+
 ### Amazon AS phone screen: model-choice scenario question + resume-drill BQs (Aug 2026 debrief)
-Amazon · saved 2026-11-16 · [source](https://oavoservice.com/en/articles/amazon-applied-scientist-vo-loop-lp-ml-coding) · **new**
+Amazon · saved 2026-11-16 · [source](https://oavoservice.com/en/articles/amazon-applied-scientist-vo-loop-lp-ml-coding)
 
 Phone screen (45-60 min) = one LeetCode-level algorithm + ML fundamentals Q&A + 1-2 Leadership Principle BQs. Reported ML topics: severe class imbalance and choosing Precision/Recall/F1 vs ROC-AUC; SFT training pipeline and loss design; bias-variance and detecting/treating overfitting; bagging vs boosting. The question that separates candidates is a scenario choice: given a classification task, pick among logistic regression, decision tree, random forest, DNN, weighing data volume, feature types, non-linearity, interpretability and inference cost. Two fixed BQs drilled for technical detail: (1) took on work outside your responsibilities and later realised you lacked the experience; (2) dug into a root cause with deep analysis. Strong answer: for each project story prepare the technical rationale, alternatives considered and a quantified result, because follow-ups go 2-3 levels deep. Good fit for a PhD candidate: frame geochemistry modelling choices (e.g. why a simple regression vs RF) as explicit trade-offs.
 
@@ -17,6 +22,11 @@ Amazon · saved 2026-11-05 · [source](https://www.geeksforgeeks.org/interview-e
 GeeksforGeeks write-up (campus new-grad loop Oct 2023, page updated Jul 2025). 5 rounds: DSA+resume, ML breadth, ML depth, scalable ML, ML applications/managerial. Coding: largest lexicographic substring ("ababaa" -> "babaa"); reverse linked list in groups of K (40-45 min; interviewer gave hints - talk aloud). Resume probe: metrics, loss function, why that model over others, impact on business metrics. ML breadth questions: explain decision tree and random forest; why RF beats a single tree (many deep high-variance trees, decorrelated via row/feature subsampling -> variance reduction); what is regularization and is dropout one (and derive/write equation); how dropout weights are handled at inference; when to scale inputs for NNs; given two models' fit()/eval() and new test data, how to decide which is better and which overfits (compare train vs held-out, CV, not just train-low/test-high); K-means. Candidate was rejected - lesson: need both breadth and mathematical depth, plus Leadership Principles.
 
 ## Statistics
+
+### End-to-end A/B test design with causal fallback (Airbnb DS technical screen, PracHub, 2025-26)
+Airbnb · saved 2026-11-23 · [source](https://prachub.com/interview-questions/design-an-a-b-test-with-causal-inference) · **new**
+
+Question (Airbnb DS technical screen; good practice for AS experimentation rounds): design a 28-day guest-level A/B test for a checkout nudge. Baseline 7-day conversion 5%, MDE 8% relative, alpha 0.05, power 0.8, 1.6 sessions/guest, ICC 0.05, bots 5%, cookie resets/cross-device contamination. Six parts: (1) estimand ITT vs TOT, unit and exposure definition; (2) per-arm sample size with design effect DE = 1+(m-1)*ICC (~1.03; ~72k basic n/arm -> ~74k adjusted per community answer); (3) SRM/integrity checks and remediation; (4) if randomization fails, DiD with covariates/CUPED or PSM/IPW: identifying assumptions, ATE estimator, parallel-trend and overlap tests; (5) interference/novelty effects and sequential monitoring (O'Brien-Fleming, early stop for harm); (6) readout: 5.0% vs 5.6% with n=120k per arm -> lift, SE, 95% CI (two-proportion), statistical vs practical significance, ship decision. Strong answers ask clarifying questions (allocation, exposure definition, identity keys, decision thresholds) and compute numbers by hand. Rated 'hard'; a bit above entry level, so master parts 2, 3, 6 first.
 
 ### PracHub DS statistics bank: topics + sample questions (updated Sep 2026)
 saved 2026-11-05 · [source](https://prachub.com/positions/data-scientist/categories/statistics-and-math)
@@ -31,7 +41,7 @@ Dataloopr (Dec 11, 2025) collects Amazon/Tesla DS-style questions that also appe
 ## Coding
 
 ### Amazon AS onsite: K least-active users with hand-written min-heap (heapq banned) + optimization-theory round
-Amazon · saved 2026-11-16 · [source](https://oavoservice.com/en/articles/amazon-applied-scientist-vo-loop-lp-ml-coding) · **new**
+Amazon · saved 2026-11-16 · [source](https://oavoservice.com/en/articles/amazon-applied-scientist-vo-loop-lp-ml-coding)
 
 Reported Amazon AS onsite (debrief dated 2026-08-14; levels L4-L6 so treat optimization depth as stretch for new grads). Coding: given (user_id, timestamp) logs, find the 5 users with the fewest distinct active days in a window. Solution: hash map user -> set of days (normalize ts // 86400), then a heap of (active_days, user); follow-up asks how to cut memory (keep only counts; size-K max-heap gives O(K) space) and heapq was not allowed, so you must hand-write push/pop/sift-up/sift-down. Complexity O(N) tally + O(M + K log M). Separate theory round asked candidates to hand-write gradient descent (learning rate, convergence, stopping criteria) and KNN (distance metrics, choosing K, query cost), explain Newton's method vs gradient descent, why convex problems are easier, closed-form cases, and primal/dual and KKT conditions. Practice: write batch GD for linear regression MSE in NumPy from memory, and implement a binary heap without libraries.
 
@@ -64,6 +74,11 @@ Uber AS intern reports (Jul 2023-Feb 2024; page last updated Feb 2024, newest av
 
 ## Behavioral
 
+### Microsoft Applied Scientist Intern (Glassdoor, Aug-Nov 2026): research deep-dive, Word2Vec, Super Day
+Microsoft · saved 2026-11-23 · [source](https://www.glassdoor.com/Interview/Microsoft-Applied-Scientist-Intern-Interview-Questions-EI_IE1651.0,9_KO10,34.htm) · **new**
+
+Glassdoor reports for Microsoft AS Intern (18 interviews; avg ~23 days; difficulty 2.9/5). Reported formats: (a) 'talk about your past research' in depth: objectives, methodology, key decisions, alternatives considered, your specific contribution, results, lessons learned, how it shaped later work; (b) two interviews (an applied scientist + manager) probing AI/ML depth ('what you know and what you don't') plus two medium problem-solving/coding questions each; question example: 'Explain how Word2Vec works internally' (skip-gram/CBOW, negative sampling, softmax approximation, embedding as weight matrix); (c) Redmond: behavioral round then 'Super Day' of 3 interviews: resume grill on past internships, company-fit/values, one algorithmic coding problem. Strong prep: rehearse a 10-min structured walk-through of each PhD project incl. rejected alternatives, and be ready to explain classic NLP/ML models from first principles.
+
 ### Amazon AS: PhD research deep-dive and "why that architecture" questions (Glassdoor, Sep 2026)
 Amazon · saved 2026-11-05 · [source](https://www.glassdoor.com/Interview/Amazon-Applied-Scientist-Interview-Questions-EI_IE6036.0,6_KO7,24.htm)
 
@@ -72,7 +87,7 @@ Recent Glassdoor reports (Sep 2026): one accepted-offer candidate (Seattle) desc
 ## Company-specific
 
 ### Amazon AS Glassdoor reports (Apr-Jun 2026): 5-round onsite with tech talk, optimizer comparison, AGI LLM-training questions
-Amazon · saved 2026-11-16 · [source](https://www.glassdoor.ie/Interview/Amazon-Applied-Scientist-Interview-Questions-EI_IE6036.0,6_KO7,24_IP3.htm) · **new**
+Amazon · saved 2026-11-16 · [source](https://www.glassdoor.ie/Interview/Amazon-Applied-Scientist-Interview-Questions-EI_IE6036.0,6_KO7,24_IP3.htm)
 
 Glassdoor reports on Amazon Applied Scientist (2026). One accepted-offer report: phone screen, then 5 onsite interviews: two coding, three science (depth, breadth, applications) plus a tech talk where you choose your own presentation topic (a natural slot for a PhD research talk). A question reported there: compare optimizers (gradient descent vs Adam etc.). A Tokyo report (Apr 2026): ML technical questions, live coding, and a detailed review of professional experience. An Amazon AGI team report (Apr 2026, rated difficult): many modern LLM-training technique questions and fewer behavioral questions than usual Amazon loops. Prep: be able to explain SGD/momentum/Adam differences, one research talk of ~40 min, and LLM fine-tuning basics (SFT, RLHF/preference tuning) if targeting AGI-type teams. Caveat: single anecdotal reports from the page's 11-15 of 303 listing.
 
@@ -122,6 +137,11 @@ Amazon · saved 2026-11-05 · [source](https://prachub.com/resources/amazon-appl
 PracHub guide (Aug 21, 2026) summarizing Amazon's official student page: Applied Science Intern OA = ~70 min coding (Python/R etc. allowed; browser use logged, public docs only) + a work-styles assessment (not an ML quiz; answer consistently). Then 1-2 technical screens and a ~4 interview loop (problem solving/coding, ML depth & breadth, research/tech talk, Leadership Principles). Coding target: medium DSA (arrays, strings, hash maps, sorting, binary search, heaps, trees, graphs, intervals, basic DP). Strong answer: restate, ask constraints, baseline then improve, state complexity, test edge cases, talk aloud. ML breadth/depth topics: linear/logistic regression, trees/ensembles, bias-variance, regularization, calibration, class imbalance, cross-validation, Bayes rule, CIs, hypothesis testing, sampling bias, experiment design, choosing metrics by cost structure (precision-recall, temporal splits), plus transformers/CNNs/recsys per resume. Includes a 7-day prep plan ending with a full simulation (coding + ML depth + behavioral).
 
 ## Resources
+
+### interviewDB causal inference question list (124 Qs, easy/medium/hard) for observational-science PhDs
+saved 2026-11-23 · [source](https://interviewdb.com/causal-inference/) · **new**
+
+Resource: interviewDB's causal inference collection (124 questions tagged easy/medium/hard; tagged for Data Scientist, ML Engineer, Research Scientist roles). Entry-level essentials: confounding, correlation vs causation, RCT, selection bias, instrumental variables, counterfactuals, Simpson's paradox, internal vs external validity, Rubin causal model/potential outcomes, back-door criterion. Medium: PSM and propensity stratification, DiD and parallel trends, RDD, fixed effects, omitted-variable bias, endogeneity, sensitivity analysis, spillovers, quasi-experiments, natural experiments, mediation vs moderation. Includes an environmental-flavoured question ('study air quality and health cross-sectionally, what limits causal interpretation'), which suits a geochemist reframing field-data/observational work. Use: pick 15-20, practice answering each in under 2 minutes with assumptions stated, and link to a PhD example where you handled confounding in observational geochemical data. Only the question list is free; answers are paywalled.
 
 ### Interview Kickstart Amazon Applied Scientist guide (Apr 2026): levels, rounds, team map
 Amazon · saved 2026-11-09 · [source](https://interviewkickstart.com/interview-questions/companies/amazon/applied-scientist)
