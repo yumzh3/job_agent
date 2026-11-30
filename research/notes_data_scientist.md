@@ -1,6 +1,6 @@
 # Interview prep: data scientist
 
-31 notes · 5 new in the last 7 days · updated 2026-11-23
+31 notes · 5 new in the last 7 days · updated 2026-11-30
 
 **Contents:** Technical / ML (4) · Statistics (6) · Coding (2) · Case studies (1) · Behavioral (3) · Company-specific (9) · Resources (6)
 

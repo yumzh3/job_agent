@@ -1,6 +1,6 @@
 # Interview prep: applied scientist
 
-27 notes · 4 new in the last 7 days · updated 2026-11-23
+27 notes · 4 new in the last 7 days · updated 2026-11-30
 
 **Contents:** Technical / ML (3) · Statistics (3) · Coding (5) · Case studies (1) · Behavioral (2) · Company-specific (10) · Resources (3)
 
